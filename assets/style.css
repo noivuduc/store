@@ -103,6 +103,19 @@ p { margin: 0; }
 .kv dd { margin: 2px 0 0; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
 
+.lead { font-size: 19px; line-height: 1.5; max-width: 52ch; }
+.h3 { font-size: 17px; font-weight: 600; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.steps li { background: var(--sf); border: 1px solid var(--ln); border-radius: var(--r-md); padding: 18px; display: flex; flex-direction: column; gap: 4px; }
+.steps .num { width: 28px; height: 28px; border-radius: 99px; background: var(--pill); color: var(--ac); display: grid; place-items: center; font: 600 14px var(--mono); margin-bottom: 6px; }
+.steps span:not(.num) { color: var(--mu); font-size: 14px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 40px; }
+.ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ticks li { padding: 10px 0 10px 26px; border-bottom: 1px solid var(--ln); position: relative; font-size: 14px; }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 10px; height: 6px; border-left: 2px solid var(--ac); border-bottom: 2px solid var(--ac); transform: rotate(-45deg); }
+.limit { padding: 14px 16px; border-radius: var(--r-sm); background: var(--sf2); font-size: 14px; max-width: 68ch; }
+.limit span { color: var(--mu); }
+
 /* Hỗ trợ */
 .faq details { border-bottom: 1px solid var(--ln); }
 .faq summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0;

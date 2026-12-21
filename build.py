@@ -191,11 +191,29 @@ APP = f'''<section class="hero" aria-labelledby="name">
 </dl>
 <div class="cols">
 <div class="wide">
-<section class="section prose" aria-labelledby="about">
+<section class="section" aria-labelledby="about">
 <h2 class="h2" id="about" data-i18n="about"></h2>
-<p data-i18n="about1"></p>
-<ul>{"".join(f'<li data-i18n="f{i}"></li>' for i in range(1, 7))}</ul>
+<p class="lead" data-i18n="about1"></p>
 </section>
+<section class="section" aria-labelledby="how">
+<h3 class="h3" id="how" data-i18n="howH"></h3>
+<ol class="steps">
+<li><span class="num" aria-hidden="true">1</span><strong data-i18n="st1h"></strong><span data-i18n="st1p"></span></li>
+<li><span class="num" aria-hidden="true">2</span><strong data-i18n="st2h"></strong><span data-i18n="st2p"></span></li>
+<li><span class="num" aria-hidden="true">3</span><strong data-i18n="st3h"></strong><span data-i18n="st3p"></span></li>
+</ol>
+</section>
+<div class="pair">
+<section class="section" aria-labelledby="hard">
+<h3 class="h3" id="hard" data-i18n="hardH"></h3>
+<ul class="ticks"><li data-i18n="h1"></li><li data-i18n="h2"></li><li data-i18n="h3"></li><li data-i18n="h4"></li><li data-i18n="h5"></li></ul>
+</section>
+<section class="section" aria-labelledby="daily">
+<h3 class="h3" id="daily" data-i18n="dailyH"></h3>
+<ul class="ticks"><li data-i18n="d1"></li><li data-i18n="d2"></li><li data-i18n="d3"></li><li data-i18n="d4"></li></ul>
+</section>
+</div>
+<p class="limit"><strong data-i18n="limitH"></strong> <span data-i18n="limitP"></span></p>
 <section class="section" aria-labelledby="new">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">
 <h2 class="h2" id="new" data-i18n="whatsNew"></h2>
