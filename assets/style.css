@@ -163,3 +163,14 @@ p { margin: 0; }
   .foot .coord { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Bài hướng dẫn */
+.guide { display: flex; flex-direction: column; gap: 32px; }
+.guide .prose p + p { margin-top: 10px; }
+.tblwrap { overflow-x: auto; border: 1px solid var(--ln); border-radius: var(--r-md); background: var(--sf); }
+.cmp { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+.cmp th, .cmp td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--ln); vertical-align: top; }
+.cmp tbody tr:last-child > * { border-bottom: 0; }
+.cmp thead th { font-weight: 600; }
+.cmp tbody th { font-weight: 500; color: var(--mu); width: 22%; }
+.cmp td:last-child, .cmp thead th:last-child { background: var(--sf2); }

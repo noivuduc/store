@@ -80,7 +80,7 @@ const STR = {
     pAppH: "AppLock", pApp: "AppLock has no account and no analytics. To activate and check your license it sends your license key and your Mac model (for example “Mac15,5”) to Polar. To look for updates it downloads a file from GitHub. Your locks, groups and schedules stay on your Mac.",
     pMailH: "Email", pMail: "If you email support, we use your message only to answer you.",
     pUpdated: "Last updated: Dec 21, 2026",
-    nfTitle: "Page not found", nfBody: "The page you’re looking for isn’t here.", nfBack: "Back to all apps",
+    nfTitle: "Page not found", nfBody: "The page you’re looking for isn’t here.", nfBack: "Back to all apps", guide: "How to block apps on Mac",
   },
   vi: {
     browse: "Duyệt", discover: "Khám phá", mac: "App cho Mac", ios: "iPhone & iPad", direct: "Tải trực tiếp",
@@ -143,18 +143,20 @@ const STR = {
     pAppH: "AppLock", pApp: "AppLock không có tài khoản và không phân tích. Để kích hoạt và kiểm tra giấy phép, app gửi mã kích hoạt và đời máy Mac (ví dụ “Mac15,5”) tới Polar. Để tìm bản cập nhật, app tải một tệp từ GitHub. Khóa, nhóm và lịch của bạn chỉ nằm trên máy.",
     pMailH: "Email", pMail: "Nếu bạn gửi email hỗ trợ, chúng tôi chỉ dùng nội dung đó để trả lời bạn.",
     pUpdated: "Cập nhật lần cuối: 21/12/2026",
-    nfTitle: "Không tìm thấy trang", nfBody: "Trang bạn tìm không có ở đây.", nfBack: "Về danh sách app",
+    nfTitle: "Không tìm thấy trang", nfBody: "Trang bạn tìm không có ở đây.", nfBack: "Về danh sách app", guide: "Cách chặn app trên Mac",
   },
 };
 
 function getLang() {
+  const d = document.documentElement;
+  if (d.hasAttribute("data-fixed-lang")) return d.lang;
   try { const s = localStorage.getItem("lang"); if (s === "en" || s === "vi") return s; } catch {}
   return (navigator.language || "").toLowerCase().startsWith("vi") ? "vi" : "en";
 }
 
 function applyLang(lang) {
   const t = STR[lang];
-  document.documentElement.lang = lang;
+  if (!document.documentElement.hasAttribute("data-fixed-lang")) document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const v = t[el.dataset.i18n];
     if (typeof v === "string") el.textContent = v;
@@ -164,6 +166,7 @@ function applyLang(lang) {
     if (typeof v === "string") el.setAttribute("aria-label", v);
   });
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelectorAll("[data-href-" + lang + "]").forEach((a) => { a.href = a.getAttribute("data-href-" + lang); });
   const title = document.querySelector("[data-i18n-title]");
   if (title) document.title = t[title.dataset.i18nTitle] + " · Noi Vu Duc Apps";
   renderApps(lang);
@@ -206,6 +209,10 @@ function renderApps(lang) {
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
     try { localStorage.setItem("lang", b.dataset.lang); } catch {}
+    // Trang chỉ có một ngôn ngữ (bài hướng dẫn): chuyển sang bản dịch nếu có.
+    const alt = document.querySelector(`link[rel="alternate"][hreflang="${b.dataset.lang}"]`);
+    const to = alt && new URL(alt.href).pathname;
+    if (to && to !== location.pathname) { location.pathname = to; return; }
     applyLang(b.dataset.lang);
   }));
   document.querySelectorAll("[data-portal]").forEach((a) => { a.href = PORTAL; });

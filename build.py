@@ -28,6 +28,7 @@ SITE = "https://store.noivuduc.com"
 DMG = "https://github.com/noivuduc/applock-releases/releases/download/v1.0.0/AppLock-1.0.0.dmg"
 BUY = "https://buy.polar.sh/polar_cl_5lF2OUSlJgv3lxVvGRRo73DZfQf9AcK5XVZJH17jL31"
 MAIL = "support@noivuduc.com"
+PAGES = []
 EXT = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>')
 
@@ -66,6 +67,7 @@ def side(current):
 FOOT = f'''<footer class="foot">
 <span>© 2026 Noi Vu Duc</span>
 <a href="/support/" data-i18n="support"></a>
+<a href="/guides/block-apps-on-mac/" data-href-en="/guides/block-apps-on-mac/" data-href-vi="/vi/chan-ung-dung-tren-mac/" data-i18n="guide"></a>
 <a href="https://polar.sh/applock/portal" data-portal><span data-i18n="manage"></span> ↗</a>
 <a href="/privacy/" data-i18n="privacy"></a>
 <a href="mailto:{MAIL}">{MAIL}</a>
@@ -73,15 +75,20 @@ FOOT = f'''<footer class="foot">
 </footer>'''
 
 
-def page(path, title_key, title_en, desc, current, body, extra_head=""):
+def page(path, title_key, title_en, desc, current, body, extra_head="", lang="en", sitemap=True, fixed_lang=False):
+    if sitemap:
+        PAGES.append(path)
+    tspan = f'<span hidden data-i18n-title="{title_key}"></span>\n' if title_key else ""
     html = f'''<!doctype html>
-<html lang="en">
+<html lang="{lang}"{" data-fixed-lang" if fixed_lang else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title_en} · Noi Vu Duc Apps</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}{path}">
 <meta property="og:title" content="{title_en}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE}/assets/applock.png">
@@ -96,8 +103,7 @@ def page(path, title_key, title_en, desc, current, body, extra_head=""):
 <script src="/assets/site.js" defer></script>
 {extra_head}</head>
 <body>
-<span hidden data-i18n-title="{title_key}"></span>
-<div class="shell">
+{tspan}<div class="shell">
 {side(current)}
 <main class="main" id="main">
 {body}
@@ -285,8 +291,173 @@ NOTFOUND = '''<div class="section" style="gap:10px;padding:48px 0">
 <a class="btn" style="align-self:flex-start" href="/"><span data-i18n="nfBack"></span></a>
 </div>'''
 
-page("/", "discover", "Discover", "Apps for Mac and iPhone by Noi Vu Duc, including AppLock, a time-locked app blocker for Mac.", "home", HOME)
-page("/applock/", "tagShort", "AppLock — Time-locked app blocker for Mac", "Lock apps on your Mac for a set time. No early exits. $2, one-time.", "app", APP)
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>\n"
+
+
+AUTHOR = {"@type": "Person", "name": "Noi Vu Duc", "url": SITE + "/"}
+LD_HOME = ld({"@context": "https://schema.org", "@type": "WebSite", "name": "Noi Vu Duc Apps", "url": SITE + "/"})
+LD_APP = ld({
+    "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AppLock",
+    "description": "Lock apps on your Mac for a set time, from 1 minute to 30 days. No early exits.",
+    "url": SITE + "/applock/", "image": SITE + "/assets/applock.png",
+    "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later",
+    "softwareVersion": "1.0.0", "downloadUrl": DMG, "fileSize": "3.4 MB", "inLanguage": ["en", "vi"],
+    "author": AUTHOR,
+    "offers": {"@type": "Offer", "price": "2.00", "priceCurrency": "USD", "url": BUY},
+})
+
+LASTMOD = "2026-12-22"
+GUIDE_EN, GUIDE_VI = "/guides/block-apps-on-mac/", "/vi/chan-ung-dung-tren-mac/"
+ALT = (f'<link rel="alternate" hreflang="en" href="{SITE}{GUIDE_EN}">\n'
+       f'<link rel="alternate" hreflang="vi" href="{SITE}{GUIDE_VI}">\n'
+       f'<link rel="alternate" hreflang="x-default" href="{SITE}{GUIDE_EN}">\n')
+
+
+def guide_ld(title, lang, path):
+    return ld({"@context": "https://schema.org", "@type": "Article", "headline": title, "inLanguage": lang,
+               "datePublished": LASTMOD, "dateModified": LASTMOD, "author": AUTHOR,
+               "mainEntityOfPage": SITE + path, "image": SITE + "/assets/applock.png"})
+
+
+def table(head, rows):
+    th = "".join(f'<th scope="col">{h}</th>' for h in head)
+    body = "".join("<tr>" + f'<th scope="row">{r[0]}</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in rows)
+    return f'<div class="tblwrap"><table class="cmp"><thead><tr><td></td>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def guide(g):
+    secs = "".join(f'<section class="section prose"><h2 class="h2">{h}</h2>{b}</section>' for h, b in g["sections"])
+    picks = "".join(f"<li>{x}</li>" for x in g["picks"])
+    return (f'<article class="guide" lang="{g["lang"]}">\n'
+            f'<div class="section prose" style="gap:8px">\n<h1 class="h1">{g["title"]}</h1>\n'
+            f'<p class="lead">{g["lead"]}</p>\n'
+            f'<p class="muted" style="font-size:13px">{g["updated"]} · {g["other"]}</p>\n</div>\n'
+            f'{secs}\n'
+            f'<section class="section"><h2 class="h2">{g["tblH"]}</h2>{table(g["tblHead"], g["tblRows"])}</section>\n'
+            f'<section class="section prose"><h2 class="h2">{g["pickH"]}</h2><ul>{picks}</ul></section>\n'
+            f'<section class="section prose card" style="padding:24px;gap:10px">\n'
+            f'<h2 style="font-size:18px;font-weight:600">{g["ctaH"]}</h2>\n<p>{g["ctaP"]}</p>\n'
+            f'<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">'
+            f'<a class="btn" href="{BUY}">{g["ctaBuy"]}</a><a href="/applock/">{g["ctaMore"]}</a></div>\n'
+            f'</section>\n</article>')
+
+
+EN_GUIDE = guide({
+    "lang": "en",
+    "title": "How to block apps on a Mac for a set time",
+    "lead": "You want Steam or Discord gone for the next three hours, and you don’t want to be able to change your mind. "
+            "Here are four ways to do it on macOS, and what each one can and can’t do.",
+    "updated": "Updated Dec 22, 2026",
+    "other": f'<a href="{GUIDE_VI}" lang="vi">Đọc bằng tiếng Việt</a>',
+    "sections": [
+        ("1. Screen Time (built into macOS)",
+         "<p>Open System Settings → Screen Time → App Limits. A limit is a daily time budget for an app or category. "
+         "Downtime blocks apps on a schedule.</p>"
+         "<p>When a limit runs out, macOS offers to ignore it. Turn on “Block at End of Limit” and set a Screen Time passcode, "
+         "and ignoring the limit then needs the passcode. That holds only if someone else keeps the passcode.</p>"
+         "<p>Screen Time is free and also limits websites in Safari. It has no “lock this for the next three hours” button.</p>"),
+        ("2. SelfControl",
+         "<p>SelfControl is free and open source. It blocks websites and mail servers until the timer ends, "
+         "even if you restart the Mac or delete the app.</p>"
+         "<p>It doesn’t block apps. A game or a chat app that you open keeps working.</p>"),
+        ("3. Cold Turkey Blocker",
+         "<p>The free version blocks websites. App blocking, schedules and locked blocks are in the paid Pro version, "
+         "sold as a one-time purchase. Website blocking uses a browser extension in each browser.</p>"),
+        ("4. AppLock",
+         "<p>AppLock is the app we make. It blocks apps, not websites.</p>"
+         "<ul><li>Pick apps, or a group such as Games or Social, and a duration from 1 minute to 30 days.</li>"
+         "<li>The lock starts at once. If you want a buffer, turn on a 5-minute wait in Settings and cancel during it.</li>"
+         "<li>A background service closes a locked app every time it opens. There is no unlock button and no way to end a lock early.</li>"
+         "<li>Changes to a schedule take effect after 24 hours. You can’t uninstall AppLock while a lock or schedule is active.</li></ul>"
+         "<p>It needs macOS 14 or later and costs $2, once.</p>"),
+    ],
+    "tblH": "At a glance",
+    "tblHead": ["Screen Time", "SelfControl", "Cold Turkey", "AppLock"],
+    "tblRows": [
+        ["Blocks apps", "Yes", "No", "Pro only", "Yes"],
+        ["Blocks websites", "Yes (Safari)", "Yes", "Yes", "No"],
+        ["Can’t be ended early", "Only if someone else has the passcode", "Yes", "Pro, with a lock", "Yes"],
+        ["Lock for a set time from now", "No", "Yes", "Yes", "Yes"],
+        ["Price", "Free", "Free", "Free; Pro is a one-time purchase", "$2, one-time"],
+    ],
+    "pickH": "Which one to pick",
+    "picks": ["Only websites: SelfControl.",
+              "Apps and websites in one tool, and the Pro price is fine: Cold Turkey Pro.",
+              "Apps, with no way out until the timer ends: AppLock.",
+              "Someone else sets the limits and keeps the passcode: Screen Time."],
+    "ctaH": "Try AppLock",
+    "ctaP": "Download it and look around for free. Locking an app needs a $2 license.",
+    "ctaBuy": "Buy for $2", "ctaMore": "See what AppLock does",
+})
+
+VI_GUIDE = guide({
+    "lang": "vi",
+    "title": "Cách chặn ứng dụng trên Mac trong một khoảng thời gian",
+    "lead": "Bạn muốn Steam hay Discord biến mất trong ba giờ tới, và không muốn mình đổi ý giữa chừng. "
+            "Dưới đây là bốn cách làm trên macOS, mỗi cách làm được gì và không làm được gì.",
+    "updated": "Cập nhật 22/12/2026",
+    "other": f'<a href="{GUIDE_EN}" lang="en">Read in English</a>',
+    "sections": [
+        ("1. Thời gian sử dụng (có sẵn trong macOS)",
+         "<p>Mở Cài đặt hệ thống → Thời gian sử dụng → Giới hạn ứng dụng. Mỗi giới hạn là số phút được dùng một app "
+         "hoặc một nhóm app trong ngày. Giờ nghỉ chặn app theo lịch.</p>"
+         "<p>Khi hết giờ, macOS cho phép bỏ qua giới hạn. Bật “Chặn khi hết giới hạn” và đặt mật mã Thời gian sử dụng "
+         "thì phải nhập mật mã mới bỏ qua được. Cách này chỉ chặt khi người khác giữ mật mã.</p>"
+         "<p>Tính năng này miễn phí và chặn được cả trang web trong Safari, nhưng không có nút “khóa trong ba giờ tới”.</p>"),
+        ("2. SelfControl",
+         "<p>SelfControl miễn phí, mã nguồn mở. App chặn trang web và máy chủ thư cho đến khi hết giờ, "
+         "kể cả khi khởi động lại máy hay xóa app.</p>"
+         "<p>SelfControl không chặn app. Game hay app chat mở lên vẫn chạy bình thường.</p>"),
+        ("3. Cold Turkey Blocker",
+         "<p>Bản miễn phí chặn trang web. Chặn app, lịch và khóa không tắt được nằm trong bản Pro trả phí một lần. "
+         "Chặn web cần cài tiện ích cho từng trình duyệt.</p>"),
+        ("4. AppLock",
+         "<p>AppLock là app do chúng tôi làm. App chặn ứng dụng, không chặn trang web.</p>"
+         "<ul><li>Chọn app hoặc một nhóm như Game, Mạng xã hội, rồi chọn thời gian từ 1 phút đến 30 ngày.</li>"
+         "<li>Khóa bắt đầu ngay. Muốn có khoảng đệm thì bật chờ 5 phút trong Cài đặt và hủy trong lúc chờ.</li>"
+         "<li>Một dịch vụ chạy nền đóng app bị khóa mỗi lần nó mở lên. Không có nút mở khóa, không có cách kết thúc sớm.</li>"
+         "<li>Sửa lịch có hiệu lực sau 24 giờ. Không gỡ được AppLock khi còn khóa hoặc lịch.</li></ul>"
+         "<p>Cần macOS 14 trở lên, giá $2, trả một lần.</p>"),
+    ],
+    "tblH": "So sánh nhanh",
+    "tblHead": ["Thời gian sử dụng", "SelfControl", "Cold Turkey", "AppLock"],
+    "tblRows": [
+        ["Chặn app", "Có", "Không", "Chỉ bản Pro", "Có"],
+        ["Chặn trang web", "Có (Safari)", "Có", "Có", "Không"],
+        ["Không kết thúc sớm được", "Chỉ khi người khác giữ mật mã", "Có", "Bản Pro, khi bật khóa", "Có"],
+        ["Khóa một khoảng tính từ bây giờ", "Không", "Có", "Có", "Có"],
+        ["Giá", "Miễn phí", "Miễn phí", "Miễn phí; Pro trả một lần", "$2, một lần"],
+    ],
+    "pickH": "Nên chọn cách nào",
+    "picks": ["Chỉ cần chặn web: SelfControl.",
+              "Cần chặn cả app lẫn web trong một công cụ và chấp nhận giá bản Pro: Cold Turkey Pro.",
+              "Chặn app, không có đường lui cho đến khi hết giờ: AppLock.",
+              "Có người khác đặt giới hạn và giữ mật mã: Thời gian sử dụng."],
+    "ctaH": "Dùng thử AppLock",
+    "ctaP": "Tải về và xem thử miễn phí. Muốn khóa app thì cần license $2.",
+    "ctaBuy": "Mua với giá $2", "ctaMore": "Xem AppLock làm được gì",
+})
+
+
+def write_seo():
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    urls = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in PAGES)
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+    print("wrote robots.txt, sitemap.xml")
+
+
+page("/", "discover", "Discover", "Apps for Mac and iPhone by Noi Vu Duc, including AppLock, a time-locked app blocker for Mac.", "home", HOME, LD_HOME)
+page("/applock/", "tagShort", "AppLock — Time-locked app blocker for Mac", "Lock apps on your Mac for a set time. No early exits. $2, one-time.", "app", APP, LD_APP)
 page("/support/", "support", "Support", "Help with buying, license keys and AppLock.", "support", SUPPORT)
 page("/privacy/", "pTitle", "Privacy", "What Noi Vu Duc Apps and AppLock collect: almost nothing.", "privacy", PRIVACY)
-page("/404.html", "nfTitle", "Page not found", "Page not found.", "404", NOTFOUND)
+page("/404.html", "nfTitle", "Page not found", "Page not found.", "404", NOTFOUND, sitemap=False)
+page(GUIDE_EN, None, "How to block apps on a Mac for a set time",
+     "Four ways to block apps on macOS for a set time: Screen Time, SelfControl, Cold Turkey and AppLock, compared.",
+     "guide", EN_GUIDE, ALT + guide_ld("How to block apps on a Mac for a set time", "en", GUIDE_EN), fixed_lang=True)
+page(GUIDE_VI, None, "Cách chặn ứng dụng trên Mac trong một khoảng thời gian",
+     "Bốn cách chặn ứng dụng trên Mac: Thời gian sử dụng, SelfControl, Cold Turkey và AppLock, so sánh cụ thể.",
+     "guide", VI_GUIDE, ALT + guide_ld("Cách chặn ứng dụng trên Mac trong một khoảng thời gian", "vi", GUIDE_VI), lang="vi", fixed_lang=True)
+write_seo()
