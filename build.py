@@ -25,7 +25,7 @@ def fill(html):
         return m.group(1) + _html.escape(v, quote=False) + m.group(3)
     return re.sub(r'(data-i18n="(\w+)"[^>]*>)(</)', rep, html)
 SITE = "https://store.noivuduc.com"
-DMG = "https://github.com/noivuduc/applock-releases/releases/download/v1.0.0/AppLock-1.0.0.dmg"
+DMG = "https://github.com/noivuduc/applock-releases/releases/download/v1.1.0/AppLock-1.1.0.dmg"
 BUY = "https://buy.polar.sh/polar_cl_5lF2OUSlJgv3lxVvGRRo73DZfQf9AcK5XVZJH17jL31"
 MAIL = "support@noivuduc.com"
 PAGES = []
@@ -303,7 +303,7 @@ LD_APP = ld({
     "description": "Lock apps on your Mac for a set time, from 1 minute to 30 days. No early exits.",
     "url": SITE + "/applock/", "image": SITE + "/assets/applock.png",
     "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later",
-    "softwareVersion": "1.0.0", "downloadUrl": DMG, "fileSize": "3.4 MB", "inLanguage": ["en", "vi"],
+    "softwareVersion": "1.1.0", "downloadUrl": DMG, "fileSize": "3.5 MB", "inLanguage": ["en", "vi"],
     "author": AUTHOR,
     "offers": {"@type": "Offer", "price": "2.00", "priceCurrency": "USD", "url": BUY},
 })
