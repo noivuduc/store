@@ -25,7 +25,7 @@ def fill(html):
         return m.group(1) + _html.escape(v, quote=False) + m.group(3)
     return re.sub(r'(data-i18n="(\w+)"[^>]*>)(</)', rep, html)
 SITE = "https://store.noivuduc.com"
-DMG = "https://github.com/noivuduc/applock-releases/releases/download/v1.1.1/AppLock-1.1.1.dmg"
+DMG = "https://github.com/noivuduc/applock-releases/releases/download/v1.2.0/AppLock-1.2.0.dmg"
 BUY = "https://buy.polar.sh/polar_cl_5lF2OUSlJgv3lxVvGRRo73DZfQf9AcK5XVZJH17jL31"
 MAIL = "support@noivuduc.com"
 PAGES = []
@@ -303,7 +303,7 @@ LD_APP = ld({
     "description": "Lock apps on your Mac for a set time, from 1 minute to 30 days. No early exits.",
     "url": SITE + "/applock/", "image": SITE + "/assets/applock.png",
     "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later",
-    "softwareVersion": "1.1.1", "downloadUrl": DMG, "fileSize": "3.5 MB", "inLanguage": ["en", "vi"],
+    "softwareVersion": "1.2.0", "downloadUrl": DMG, "fileSize": "3.8 MB", "inLanguage": ["en", "vi"],
     "author": AUTHOR,
     "offers": {"@type": "Offer", "price": "2.00", "priceCurrency": "USD", "url": BUY},
 })
@@ -349,7 +349,7 @@ EN_GUIDE = guide({
     "title": "How to block apps on a Mac for a set time",
     "lead": "You want Steam or Discord gone for the next three hours, and you don’t want to be able to change your mind. "
             "Here are four ways to do it on macOS, and what each one can and can’t do.",
-    "updated": "Updated Dec 22, 2026",
+    "updated": "Updated Dec 29, 2026",
     "other": f'<a href="{GUIDE_VI}" lang="vi">Đọc bằng tiếng Việt</a>',
     "sections": [
         ("1. Screen Time (built into macOS)",
@@ -366,10 +366,12 @@ EN_GUIDE = guide({
          "<p>The free version blocks websites. App blocking, schedules and locked blocks are in the paid Pro version, "
          "sold as a one-time purchase. Website blocking uses a browser extension in each browser.</p>"),
         ("4. AppLock",
-         "<p>AppLock is the app we make. It blocks apps, not websites.</p>"
+         "<p>AppLock is the app we make. It blocks apps and websites. Websites are blocked by domain through the system, "
+         "so it works in every browser without an extension, but not when a browser uses its own secure DNS or a VPN is on.</p>"
          "<ul><li>Pick apps, or a group such as Games or Social, and a duration from 1 minute to 30 days.</li>"
          "<li>The lock starts at once. If you want a buffer, turn on a 5-minute wait in Settings and cancel during it.</li>"
-         "<li>A background service closes a locked app every time it opens. There is no unlock button and no way to end a lock early.</li>"
+         "<li>A background service closes a locked app every time it opens. Apps already open get 30 seconds to save. "
+         "There is no unlock button and no way to end a lock early; you can only extend it.</li>"
          "<li>Changes to a schedule take effect after 24 hours. You can’t uninstall AppLock while a lock or schedule is active.</li></ul>"
          "<p>It needs macOS 14 or later and costs $2, once.</p>"),
     ],
@@ -377,7 +379,7 @@ EN_GUIDE = guide({
     "tblHead": ["Screen Time", "SelfControl", "Cold Turkey", "AppLock"],
     "tblRows": [
         ["Blocks apps", "Yes", "No", "Pro only", "Yes"],
-        ["Blocks websites", "Yes (Safari)", "Yes", "Yes", "No"],
+        ["Blocks websites", "Yes (Safari)", "Yes", "Yes", "Yes (not with a browser’s secure DNS or a VPN)"],
         ["Can’t be ended early", "Only if someone else has the passcode", "Yes", "Pro, with a lock", "Yes"],
         ["Lock for a set time from now", "No", "Yes", "Yes", "Yes"],
         ["Price", "Free", "Free", "Free; Pro is a one-time purchase", "$2, one-time"],
@@ -385,7 +387,7 @@ EN_GUIDE = guide({
     "pickH": "Which one to pick",
     "picks": ["Only websites: SelfControl.",
               "Apps and websites in one tool, and the Pro price is fine: Cold Turkey Pro.",
-              "Apps, with no way out until the timer ends: AppLock.",
+              "Apps and websites, with no way out until the timer ends, for $2: AppLock.",
               "Someone else sets the limits and keeps the passcode: Screen Time."],
     "ctaH": "Try AppLock",
     "ctaP": "Download it and look around for free. Locking an app needs a $2 license.",
@@ -397,7 +399,7 @@ VI_GUIDE = guide({
     "title": "Cách chặn ứng dụng trên Mac trong một khoảng thời gian",
     "lead": "Bạn muốn Steam hay Discord biến mất trong ba giờ tới, và không muốn mình đổi ý giữa chừng. "
             "Dưới đây là bốn cách làm trên macOS, mỗi cách làm được gì và không làm được gì.",
-    "updated": "Cập nhật 22/12/2026",
+    "updated": "Cập nhật 29/12/2026",
     "other": f'<a href="{GUIDE_EN}" lang="en">Read in English</a>',
     "sections": [
         ("1. Thời gian sử dụng (có sẵn trong macOS)",
@@ -414,10 +416,12 @@ VI_GUIDE = guide({
          "<p>Bản miễn phí chặn trang web. Chặn app, lịch và khóa không tắt được nằm trong bản Pro trả phí một lần. "
          "Chặn web cần cài tiện ích cho từng trình duyệt.</p>"),
         ("4. AppLock",
-         "<p>AppLock là app do chúng tôi làm. App chặn ứng dụng, không chặn trang web.</p>"
+         "<p>AppLock là app do chúng tôi làm. App chặn cả ứng dụng lẫn trang web. Trang web bị chặn theo tên miền qua hệ thống, "
+         "nên dùng được với mọi trình duyệt mà không cần tiện ích, nhưng không chặn được khi trình duyệt bật DNS bảo mật riêng hoặc khi dùng VPN.</p>"
          "<ul><li>Chọn app hoặc một nhóm như Game, Mạng xã hội, rồi chọn thời gian từ 1 phút đến 30 ngày.</li>"
          "<li>Khóa bắt đầu ngay. Muốn có khoảng đệm thì bật chờ 5 phút trong Cài đặt và hủy trong lúc chờ.</li>"
-         "<li>Một dịch vụ chạy nền đóng app bị khóa mỗi lần nó mở lên. Không có nút mở khóa, không có cách kết thúc sớm.</li>"
+         "<li>Một dịch vụ chạy nền đóng app bị khóa mỗi lần nó mở lên. App đang mở có 30 giây để lưu. "
+         "Không có nút mở khóa, không có cách kết thúc sớm; chỉ gia hạn thêm được.</li>"
          "<li>Sửa lịch có hiệu lực sau 24 giờ. Không gỡ được AppLock khi còn khóa hoặc lịch.</li></ul>"
          "<p>Cần macOS 14 trở lên, giá $2, trả một lần.</p>"),
     ],
@@ -425,7 +429,7 @@ VI_GUIDE = guide({
     "tblHead": ["Thời gian sử dụng", "SelfControl", "Cold Turkey", "AppLock"],
     "tblRows": [
         ["Chặn app", "Có", "Không", "Chỉ bản Pro", "Có"],
-        ["Chặn trang web", "Có (Safari)", "Có", "Có", "Không"],
+        ["Chặn trang web", "Có (Safari)", "Có", "Có", "Có (trừ khi trình duyệt bật DNS bảo mật riêng hoặc dùng VPN)"],
         ["Không kết thúc sớm được", "Chỉ khi người khác giữ mật mã", "Có", "Bản Pro, khi bật khóa", "Có"],
         ["Khóa một khoảng tính từ bây giờ", "Không", "Có", "Có", "Có"],
         ["Giá", "Miễn phí", "Miễn phí", "Miễn phí; Pro trả một lần", "$2, một lần"],
@@ -433,7 +437,7 @@ VI_GUIDE = guide({
     "pickH": "Nên chọn cách nào",
     "picks": ["Chỉ cần chặn web: SelfControl.",
               "Cần chặn cả app lẫn web trong một công cụ và chấp nhận giá bản Pro: Cold Turkey Pro.",
-              "Chặn app, không có đường lui cho đến khi hết giờ: AppLock.",
+              "Chặn cả app lẫn web, không có đường lui cho đến khi hết giờ, giá $2: AppLock.",
               "Có người khác đặt giới hạn và giữ mật mã: Thời gian sử dụng."],
     "ctaH": "Dùng thử AppLock",
     "ctaP": "Tải về và xem thử miễn phí. Muốn khóa app thì cần license $2.",
