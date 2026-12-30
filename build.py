@@ -25,7 +25,7 @@ def fill(html):
         return m.group(1) + _html.escape(v, quote=False) + m.group(3)
     return re.sub(r'(data-i18n="(\w+)"[^>]*>)(</)', rep, html)
 SITE = "https://store.noivuduc.com"
-DMG = "https://github.com/noivuduc/applock-releases/releases/download/v1.2.0/AppLock-1.2.0.dmg"
+DMG = "https://github.com/noivuduc/applock-releases/releases/download/v1.2.1/AppLock-1.2.1.dmg"
 BUY = "https://buy.polar.sh/polar_cl_5lF2OUSlJgv3lxVvGRRo73DZfQf9AcK5XVZJH17jL31"
 MAIL = "support@noivuduc.com"
 PAGES = []
@@ -303,12 +303,12 @@ LD_APP = ld({
     "description": "Lock apps on your Mac for a set time, from 1 minute to 30 days. No early exits.",
     "url": SITE + "/applock/", "image": SITE + "/assets/applock.png",
     "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later",
-    "softwareVersion": "1.2.0", "downloadUrl": DMG, "fileSize": "3.8 MB", "inLanguage": ["en", "vi"],
+    "softwareVersion": "1.2.1", "downloadUrl": DMG, "fileSize": "4.3 MB", "inLanguage": ["en", "vi"],
     "author": AUTHOR,
     "offers": {"@type": "Offer", "price": "2.00", "priceCurrency": "USD", "url": BUY},
 })
 
-LASTMOD = "2026-12-22"
+LASTMOD = "2026-12-30"
 GUIDE_EN, GUIDE_VI = "/guides/block-apps-on-mac/", "/vi/chan-ung-dung-tren-mac/"
 ALT = (f'<link rel="alternate" hreflang="en" href="{SITE}{GUIDE_EN}">\n'
        f'<link rel="alternate" hreflang="vi" href="{SITE}{GUIDE_VI}">\n'
@@ -349,7 +349,7 @@ EN_GUIDE = guide({
     "title": "How to block apps on a Mac for a set time",
     "lead": "You want Steam or Discord gone for the next three hours, and you don’t want to be able to change your mind. "
             "Here are four ways to do it on macOS, and what each one can and can’t do.",
-    "updated": "Updated Dec 29, 2026",
+    "updated": "Updated Dec 30, 2026",
     "other": f'<a href="{GUIDE_VI}" lang="vi">Đọc bằng tiếng Việt</a>',
     "sections": [
         ("1. Screen Time (built into macOS)",
@@ -372,7 +372,8 @@ EN_GUIDE = guide({
          "<li>The lock starts at once. If you want a buffer, turn on a 5-minute wait in Settings and cancel during it.</li>"
          "<li>A background service closes a locked app every time it opens. Apps already open get 30 seconds to save. "
          "There is no unlock button and no way to end a lock early; you can only extend it.</li>"
-         "<li>Changes to a schedule take effect after 24 hours. You can’t uninstall AppLock while a lock or schedule is active.</li></ul>"
+         "<li>Daily limits give a group a set number of minutes per day, counted while its apps are open; when time is up they stay closed until 0:00.</li>"
+         "<li>Loosening a schedule or a daily limit takes effect after 24 hours. You can’t uninstall AppLock while a lock, schedule or limit is active.</li></ul>"
          "<p>It needs macOS 14 or later and costs $2, once.</p>"),
     ],
     "tblH": "At a glance",
@@ -399,7 +400,7 @@ VI_GUIDE = guide({
     "title": "Cách chặn ứng dụng trên Mac trong một khoảng thời gian",
     "lead": "Bạn muốn Steam hay Discord biến mất trong ba giờ tới, và không muốn mình đổi ý giữa chừng. "
             "Dưới đây là bốn cách làm trên macOS, mỗi cách làm được gì và không làm được gì.",
-    "updated": "Cập nhật 29/12/2026",
+    "updated": "Cập nhật 30/12/2026",
     "other": f'<a href="{GUIDE_EN}" lang="en">Read in English</a>',
     "sections": [
         ("1. Thời gian sử dụng (có sẵn trong macOS)",
@@ -422,7 +423,8 @@ VI_GUIDE = guide({
          "<li>Khóa bắt đầu ngay. Muốn có khoảng đệm thì bật chờ 5 phút trong Cài đặt và hủy trong lúc chờ.</li>"
          "<li>Một dịch vụ chạy nền đóng app bị khóa mỗi lần nó mở lên. App đang mở có 30 giây để lưu. "
          "Không có nút mở khóa, không có cách kết thúc sớm; chỉ gia hạn thêm được.</li>"
-         "<li>Sửa lịch có hiệu lực sau 24 giờ. Không gỡ được AppLock khi còn khóa hoặc lịch.</li></ul>"
+         "<li>Giới hạn mỗi ngày cho một nhóm số phút được dùng, tính khi app trong nhóm đang mở; hết giờ thì app bị đóng tới 0:00.</li>"
+         "<li>Nới lịch hoặc giới hạn mỗi ngày có hiệu lực sau 24 giờ. Không gỡ được AppLock khi còn khóa, lịch hoặc giới hạn.</li></ul>"
          "<p>Cần macOS 14 trở lên, giá $2, trả một lần.</p>"),
     ],
     "tblH": "So sánh nhanh",
