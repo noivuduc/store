@@ -70,6 +70,7 @@ FOOT = f'''<footer class="foot">
 <a href="/guides/block-apps-on-mac/" data-href-en="/guides/block-apps-on-mac/" data-href-vi="/vi/chan-ung-dung-tren-mac/" data-i18n="guide"></a>
 <a href="https://polar.sh/applock/portal" data-portal><span data-i18n="manage"></span> ↗</a>
 <a href="/privacy/" data-i18n="privacy"></a>
+<a href="/terms/" data-i18n="terms"></a>
 <a href="mailto:{MAIL}">{MAIL}</a>
 <span class="coord">18.34°N 105.90°E</span>
 </footer>'''
@@ -247,7 +248,7 @@ APP = f'''<section class="hero" aria-labelledby="name">
 {kv("iSec", vkey="iSecV")}
 {kv("iUpd", vkey="iUpdV")}
 </dl>
-<div class="links"><a href="/support/" data-i18n="support"></a><a href="/privacy/" data-i18n="privacy"></a><a href="mailto:{MAIL}">{MAIL}</a></div>
+<div class="links"><a href="/support/" data-i18n="support"></a><a href="/privacy/" data-i18n="privacy"></a><a href="/terms/" data-i18n="terms"></a><a href="mailto:{MAIL}">{MAIL}</a></div>
 </section>
 </div>
 </div>'''
@@ -284,6 +285,13 @@ PRIVACY = f'''<div class="section prose" style="gap:6px">
 </div>
 {"".join(f'<section class="section prose"><h2 class="h2" data-i18n="{h}"></h2><p data-i18n="{p}"></p></section>' for h, p in [("pSiteH","pSite"),("pBuyH","pBuy"),("pAppH","pApp"),("pMailH","pMail")])}
 <p class="muted" style="font-size:13px"><span data-i18n="pUpdated"></span> · <a href="mailto:{MAIL}">{MAIL}</a></p>'''
+
+TERMS = f'''<div class="section prose" style="gap:6px">
+<h1 class="h1" data-i18n="tTitle"></h1>
+<p class="muted" data-i18n="tLead"></p>
+</div>
+{"".join(f'<section class="section prose"><h2 class="h2" data-i18n="{h}"></h2><p data-i18n="{p}"></p></section>' for h, p in [('tUseH', 'tUse'), ('tLockH', 'tLock'), ('tRiskH', 'tRisk'), ('tSvcH', 'tSvc'), ('tLicH', 'tLic'), ('tPayH', 'tPay'), ('tUpdH', 'tUpd'), ('tWarrH', 'tWarr'), ('tChgH', 'tChg')])}
+<p class="muted" style="font-size:13px"><span data-i18n="tUpdated"></span> · <a href="mailto:{MAIL}">{MAIL}</a></p>'''
 
 NOTFOUND = '''<div class="section" style="gap:10px;padding:48px 0">
 <h1 class="h1" data-i18n="nfTitle"></h1>
@@ -459,6 +467,7 @@ page("/", "discover", "Discover", "Apps for Mac and iPhone by Noi Vu Duc, includ
 page("/applock/", "tagShort", "AppLock — Time-locked app blocker for Mac", "Lock apps on your Mac for a set time. No early exits. $2, one-time.", "app", APP, LD_APP)
 page("/support/", "support", "Support", "Help with buying, license keys and AppLock.", "support", SUPPORT)
 page("/privacy/", "pTitle", "Privacy", "What Noi Vu Duc Apps and AppLock collect: almost nothing.", "privacy", PRIVACY)
+page("/terms/", "tTitle", "Terms of Use", "Terms of Use for AppLock: how locks work, what you agree to, licenses, payment and refunds.", "terms", TERMS)
 page("/404.html", "nfTitle", "Page not found", "Page not found.", "404", NOTFOUND, sitemap=False)
 page(GUIDE_EN, None, "How to block apps on a Mac for a set time",
      "Four ways to block apps on macOS for a set time: Screen Time, SelfControl, Cold Turkey and AppLock, compared.",
